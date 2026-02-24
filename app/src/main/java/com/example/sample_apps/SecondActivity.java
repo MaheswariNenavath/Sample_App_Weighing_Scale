@@ -5,11 +5,15 @@ import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
+
+import com.example.sample_apps.presentation.SecondViewModel;
 
 public class SecondActivity extends AppCompatActivity {
 
     private TextView txtWeightSecond;
     private ImageButton btnRefreshSecond;
+    private SecondViewModel viewModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -19,25 +23,14 @@ public class SecondActivity extends AppCompatActivity {
         txtWeightSecond = findViewById(R.id.txtWeightSecond);
         btnRefreshSecond = findViewById(R.id.btnRefreshSecond);
 
-        updateWeight();
+        viewModel = new ViewModelProvider(
+                this,
+                ViewModelProvider.AndroidViewModelFactory.getInstance(getApplication())
+        ).get(SecondViewModel.class);
 
-        btnRefreshSecond.setOnClickListener(v -> {
-            updateWeight();
-        });
-    }
+        viewModel.getWeight().observe(this, weight ->
+                txtWeightSecond.setText("Live Weight: " + weight));
 
-    private void updateWeight() {
-
-        if (MachineHolder.machine != null) {
-
-            String latestWeight =
-                    MachineHolder.machine.getWeightValue();
-
-            if (latestWeight != null) {
-                txtWeightSecond.setText("Live Weight: " + latestWeight);
-            }
-        } else {
-            txtWeightSecond.setText("Machine Not Connected");
-        }
+        btnRefreshSecond.setOnClickListener(v -> viewModel.refreshWeight());
     }
 }
