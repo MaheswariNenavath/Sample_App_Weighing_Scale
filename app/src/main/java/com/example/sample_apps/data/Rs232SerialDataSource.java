@@ -4,11 +4,11 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 
-import android_serialport_api.SerialPort;
+import android_serialport_api.SampleSerialPort;
 
 public class Rs232SerialDataSource {
     private RawDataListener listener;
-    private SerialPort rs232Port;
+    private SampleSerialPort rs232Port;
     private boolean connected = false;
     private Thread readThread;
 
@@ -20,7 +20,7 @@ public class Rs232SerialDataSource {
         disconnect();
 
         File device = new File(portPath);
-        rs232Port = new SerialPort(device, baudRate, 0);
+        rs232Port = new SampleSerialPort(device, baudRate, 0);
         connected = true;
         notifyConnectionChanged(true);
         startReading();

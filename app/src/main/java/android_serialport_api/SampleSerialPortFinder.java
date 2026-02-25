@@ -25,7 +25,7 @@ import java.util.Vector;
 
 import android.util.Log;
 
-public class SerialPortFinder {
+public class SampleSerialPortFinder {
 
 	public class Driver {
 		public Driver(String name, String root) {

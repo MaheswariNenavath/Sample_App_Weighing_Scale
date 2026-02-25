@@ -26,7 +26,7 @@ import java.io.OutputStream;
 
 import android.util.Log;
 
-public class SerialPort {
+public class SampleSerialPort {
 
 	private static final String TAG = "SerialPort";
 
@@ -37,7 +37,7 @@ public class SerialPort {
 	private FileInputStream mFileInputStream;
 	private FileOutputStream mFileOutputStream;
 
-	public SerialPort(File device, int baudrate, int flags)
+	public SampleSerialPort(File device, int baudrate, int flags)
 			throws SecurityException, IOException {
 
 		/* Removed ROOT permission section */
